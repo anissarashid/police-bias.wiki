@@ -31,6 +31,8 @@ We first calculated the probability of being treated with excessive force by tak
 
 The first binomial distribution sets n equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on white civilians. The second binomial distribution uses the same n, equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on a non-white racial group.
 
+A key assumption we make is that these two binomial distributions are independent. We then compute the following hypothesis test to see if the difference between these distributions is statistically significant. The example below shows the hypothesis test for use of force on Black civilians.
+
 After calculating the z-score for each racial group in each year, we converted these scores to p-values so that we could compare the excessive force score easily with the racial bias score. A low p-value indicates a low probability that the observed difference in excessive force likelihood is due to chance.
  
 Finally, we take the average of the percentages in each year, which is the designated excessive force score for that city and year.
