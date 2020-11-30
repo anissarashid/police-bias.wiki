@@ -1,4 +1,4 @@
-# Police Bias Algorithm Methodology
+# Methods Behind the Police Bias Algorithm
 The police bias diagnostic score was calculated using a racial bias score and an excessive force score. The diagnostic score is a product of the sum of the racial bias score and excessive force score converted into percentages. 
 
 ## Racial Bias Score Calculation
@@ -23,5 +23,19 @@ We collected data on complaints and reports of excessive force from civilians to
 
 ### Creating a Binomial
 To calculate a score for excessive force, we determined that to quantify “excessive force,” we would determine whether the probability of being treated with excessive force if a civilian is white is the same as the probability of being treated with excessive force if a civilian is not white. We used a binomial distribution with n being the number of arrests from stop data in the city population and p being the probability of being treated with excessive force given a civilian is white.
+
+### Calculating Excessive Force Z-Scores Across Different Groups
+We used the difference between two binomial distributions to calculate the z score and determine whether the difference between excessive force for white and non-white civilians is statistically significant. 
+
+We first calculated the probability of being treated with excessive force by taking the difference between use of force incidents and the number of traffic stops.
+
+The first binomial distribution sets n equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on white civilians. The second binomial distribution uses the same n, equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on a non-white racial group.
+
+After calculating the z-score for each racial group in each year, we converted these scores to p-values so that we could compare the excessive force score easily with the racial bias score. A low p-value indicates a low probability that the observed difference in excessive force likelihood is due to chance.
+ 
+Finally, we take the average of the percentages in each year, which is the designated excessive force score for that city and year.
+
+## Diagnostic Score Calculation
+Lastly, we take the average between the racial bias p-values and excessive force p-values to get the diagnostic score for each year.
 
 
