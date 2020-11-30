@@ -15,8 +15,6 @@ After completing these calculations, we standardize the scores by subtracting fr
 
 We converted these racial bias z-scores to percentages using the survival function of the normal distribution. This returned p-values, that allowed us to determine whether the difference between white and nonwhite stops is statistically significant. A small p-value indicates that there is a low probability of the observed difference happening under the null hypothesis, that says there is no difference, and that the racial bias in this police department is statistically significant.
 
-In a perfect, equal world, we would expect the racial bias score to be close to 0. The larger the z-score, the greater difference is between arrests by race, indicating racial bias in the police department. A smaller z score indicates that the difference between arrests according to race is small, so there is no racial bias in the police department. A negative z score indicates that more white people than people of color are being arrested for stops, indicating racial bias in the police department.
-
 ## Excessive Force Score Calculation
 ### Data Collection
 We collected data on complaints and reports of excessive force from civilians to police departments and examined the racial makeup of the excessive force reports. 
