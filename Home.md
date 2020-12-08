@@ -32,4 +32,4 @@ A key assumption we make is that these two binomial distributions are independen
 After calculating the z-score for each racial group in each year, we converted these scores to p-values so that we could compare the excessive force score easily with the racial bias score. A low p-value indicates a low probability that the observed difference in excessive force likelihood is due to chance.
 
 ## Diagnostic Score Calculation
-Lastly, we take the average between the racial bias p-values and excessive force p-values to get the diagnostic score for each year.
+Lastly, we take the average between the racial bias z-score and excessive force z-score to get the diagnostic score for each year.
