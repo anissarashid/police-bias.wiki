@@ -32,8 +32,6 @@ The first binomial distribution sets n equal to the number of traffic stops on a
 A key assumption we make is that these two binomial distributions are independent. We then compute the following hypothesis test to see if the difference between these distributions is statistically significant. The example below shows the hypothesis test for use of force on Black civilians.
 
 After calculating the z-score for each racial group in each year, we converted these scores to p-values so that we could compare the excessive force score easily with the racial bias score. A low p-value indicates a low probability that the observed difference in excessive force likelihood is due to chance.
- 
-Finally, we take the average of the percentages in each year, which is the designated excessive force score for that city and year.
 
 ## Diagnostic Score Calculation
 Lastly, we take the average between the racial bias p-values and excessive force p-values to get the diagnostic score for each year.
