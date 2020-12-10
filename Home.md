@@ -1,35 +1,33 @@
 # Police Bias Algorithm Methodology
-The police bias diagnostic score was calculated using a racial bias score and an excessive force score. The diagnostic score is a product of the sum of the racial bias score and excessive force score converted into percentages. 
+The police bias diagnostic score was calculated using a racial bias score and an excessive force score. The diagnostic score is a product of the sum of the racial bias score and excessive force score. 
 
-## Racial Bias Score Calculation
-### Data Collection
-The total population and the racial makeup of the population in a city are collected using census data and census population estimates from 2016 to 2019. Traffic stop data according to racial makeup is collected over the same time period. We chose to use traffic stop data because these types of interactions between police officers and civilians are the most confrontational and intentional. The officer must make the active choice to stop an individual’s vehicle and the inevitable face to face interaction.
+## Racial bias score
+This is a z-score that represents the difference between the logit scores for traffic stops by race for non-white versus white. The racial bias score is the number of standard deviations this difference is from 0. In a perfect world, this would be 0, a larger z score indicates a larger difference between stops according to race.
+The MAX racial bias score column tells us the max racial bias score over all racial groups for each year. 
+The AVG racial bias score column just gives the average over multiple z scores, which is difficult to interpret because it is not a z score itself. Better to use max.
 
-### Arrest Disparities By Stop and Race 
-We calculated the ratio of stops according to racial makeup for each racial group. 
+## Racial bias percentage
+The z-score converted to a p-value.  A small p-value indicates that there is a low probability of the observed difference in traffic stops happening under the null hypothesis, which says any difference is due to chance, and that the racial bias in this police department is statistically significant.
+The MIN racial bias percentage column tells us the least likely racial bias score under the null over all racial groups for each year. (corresponds with the max racial bias score).
+The AVG racial bias percentage column just gives the average over multiple p values, but again, better to use min.
 
-We then calculated the logit of these ratios. Then, we found the difference between all people of color z-scores to white z-scores to determine if the racial makeup of stop data matched the racial makeup of the city. In other words, how great is the arrest disparity for people of color in relation to a larger white population in a city? 
+* large z-score (bias score) -> small p-value (percentage)*
 
-### Standardizing the Racial Bias Z-Score
-After completing these calculations, we standardize the scores by subtracting from the mean logit score for the racial group of that city and then dividing by the standard deviation of the racial group of that city. The final racial bias z-score is calculated as an average of the four racial groups’ racial bias z-scores for the city for that year.
+* large z-score -> WORSE racial bias*
 
-## Excessive Force Score Calculation
-### Data Collection
-We collected data on complaints and reports of excessive force from civilians to police departments and examined the racial makeup of the excessive force reports. 
+* the point on this graph is the racial bias score, the area of the shading is the p-value
 
-### Creating a Binomial
-To calculate a score for excessive force, we determined that to quantify “excessive force,” we would determine whether the probability of being treated with excessive force if a civilian is white is the same as the probability of being treated with excessive force if a civilian is not white. We used a binomial distribution with n being the number of arrests from stop data in the city population and p being the probability of being treated with excessive force given a civilian is white.
+## Excessive force score
+We used a hypothesis test between two binomial distributions to determine whether the probability of being treated with excessive force is the same for a white versus non-white civilian. The excessive force score is the z score, or test statistic, from this hypothesis test. The larger the z score is, the less likely it is that the probability of excessive force on white and non-white civilians is the same, and indicates that the probability of excessive force is higher for non-white civilians than white civilians.
+The MAX excessive force score column tells us the max excessive force score over all racial groups for each year. 
+The AVG excessive force score column just gives the average over multiple z scores, which is difficult to interpret because it is not a z score itself. Better to use max.
 
-### Calculating Excessive Force Z-Scores Across Different Groups
-We used the difference between two binomial distributions to calculate the z score and determine whether the difference between excessive force for white and non-white civilians is statistically significant. 
+## Excessive force percentage
+Same as before, it is the z-score converted to a p-value. A small p-value indicates that there is a low probability of the observed difference in use of force happening under the null hypothesis, which says any difference is due to chance, and that the excessive force in this police department is statistically significant.
+The MIN excessive force percentage column tells us the least likely racial bias score under the null over all racial groups for each year. (corresponds with the max excessive force score).
 
-We first calculated the probability of being treated with excessive force by taking the difference between use of force incidents and the number of traffic stops.
+## Diagnostic Percentage
+We first take the average of the p-values of the max racial bias scores and max excessive force scores, because the average of two z-scores alone is not a z-score. This is an averaged percentile of the two most significant racial bias and excessive force scores
 
-The first binomial distribution sets n equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on white civilians. The second binomial distribution uses the same n, equal to the number of traffic stops on a non-white racial group, and p equal to the probability of use of force on a non-white racial group.
-
-A key assumption we make is that these two binomial distributions are independent. We then compute the following hypothesis test to see if the difference between these distributions is statistically significant. The example below shows the hypothesis test for use of force on Black civilians.
-
-After calculating the z-score for each racial group in each year, we converted these scores to p-values so that we could compare the excessive force score easily with the racial bias score. A low p-value indicates a low probability that the observed difference in excessive force likelihood is due to chance.
-
-## Diagnostic Score Calculation
-Lastly, we take the average between the racial bias z-score and excessive force z-score to get the diagnostic score for each year.
+## Diagnostic Score
+We then convert the diagnostic percentage back to a z-score, to see how many deviations away from 0 the overall racial bias is in a police department. A higher score indicates a higher level of overall bias in the police department
